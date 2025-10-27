@@ -34,24 +34,22 @@ struct BlendShapeController {
 struct BlendShapeUI;
 
 fn setup_blend_shape_demo(mut commands: Commands, asset_server: Res<AssetServer>) {
-    // Spawn your character model (replace with your actual model path)
+    // Spawn your character model
     commands.spawn((
         SceneRoot(asset_server.load("models/zophrac/zophrac.gltf#Scene0")),
         Transform::from_xyz(0.0, 0.0, 0.0),
         BlendShapeController {
             current_weight: 0.0,
-            target_index: 0, // First blend shape
+            target_index: 0,
             morph_entity: None,
         },
     ));
 
-    // Camera - position it better to see the model
     commands.spawn((
         Camera3d::default(),
         Transform::from_xyz(0.0, 0.0, 5.0).looking_at(Vec3::ZERO, Vec3::Y),
     ));
 
-    // Add multiple lights for better visibility
     commands.spawn((
         DirectionalLight {
             shadows_enabled: true,
@@ -61,7 +59,6 @@ fn setup_blend_shape_demo(mut commands: Commands, asset_server: Res<AssetServer>
         Transform::from_rotation(Quat::from_euler(EulerRot::XYZ, -0.5, 0.5, 0.0)),
     ));
 
-    // Add ambient light
     commands.insert_resource(AmbientLight {
         color: Color::WHITE,
         brightness: 500.0,
